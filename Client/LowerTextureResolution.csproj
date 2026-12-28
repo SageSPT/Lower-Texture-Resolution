@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <SptDir Condition="'$(SptDir)' == ''">E:\SPT 5.0</SptDir>
+    <PluginDir>$(SptDir)\BepInEx\plugins\LowerTextureResolution\</PluginDir>
+
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>LowerTextureResolution</AssemblyName>
+    <RootNamespace>LowerTextureResolution.Client</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Sage</Authors>
+    <Company>Sage</Company>
+    <Product>Lower Texture Resolution</Product>
+
+    <DebugType>none</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EscapeFromTushonka.GameLibs" Version="1.3.5.1-48982.8" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.94" PrivateAssets="all" />
+    <PackageReference Include="SPTushonka.Modules" Version="5.0.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="bundles\lowertextureresolution" Link="lowertextureresolution" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="RemoveScriptingModule" AfterTargets="ResolvePackageAssets">
+    <ItemGroup>
+      <ResolvedCompileFileDefinitions Remove="@(ResolvedCompileFileDefinitions)" Condition="'%(Filename)' == 'UnityEngine.ScriptingModule'" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="DeployToSPT" AfterTargets="Build" Condition="'$(DeployToSPT)' == 'true'">
+    <MakeDir Directories="$(PluginDir)" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)lowertextureresolution" DestinationFolder="$(PluginDir)" />
+  </Target>
+
+</Project>
